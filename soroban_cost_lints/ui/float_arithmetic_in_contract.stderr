@@ -1,0 +1,142 @@
+warning: floating-point arithmetic in contract code; prefer fixed-point integer arithmetic to avoid expensive wasm32 float emulation and ensure deterministic behavior
+  --> $DIR/float_arithmetic_in_contract.rs:12:5
+   |
+LL |     a + b //~ WARNING floating-point arithmetic in contract code
+   |     ^^^^^
+   |
+   = note: `#[warn(float_arithmetic_in_contract)]` on by default
+
+warning: floating-point arithmetic in contract code; prefer fixed-point integer arithmetic to avoid expensive wasm32 float emulation and ensure deterministic behavior
+  --> $DIR/float_arithmetic_in_contract.rs:16:5
+   |
+LL |     a + b //~ WARNING floating-point arithmetic in contract code
+   |     ^^^^^
+
+warning: floating-point arithmetic in contract code; prefer fixed-point integer arithmetic to avoid expensive wasm32 float emulation and ensure deterministic behavior
+  --> $DIR/float_arithmetic_in_contract.rs:20:5
+   |
+LL |     a - b //~ WARNING floating-point arithmetic in contract code
+   |     ^^^^^
+
+warning: floating-point arithmetic in contract code; prefer fixed-point integer arithmetic to avoid expensive wasm32 float emulation and ensure deterministic behavior
+  --> $DIR/float_arithmetic_in_contract.rs:24:5
+   |
+LL |     a * b //~ WARNING floating-point arithmetic in contract code
+   |     ^^^^^
+
+warning: floating-point arithmetic in contract code; prefer fixed-point integer arithmetic to avoid expensive wasm32 float emulation and ensure deterministic behavior
+  --> $DIR/float_arithmetic_in_contract.rs:28:5
+   |
+LL |     a / b //~ WARNING floating-point arithmetic in contract code
+   |     ^^^^^
+
+warning: floating-point arithmetic in contract code; prefer fixed-point integer arithmetic to avoid expensive wasm32 float emulation and ensure deterministic behavior
+  --> $DIR/float_arithmetic_in_contract.rs:32:5
+   |
+LL |     a % b //~ WARNING floating-point arithmetic in contract code
+   |     ^^^^^
+
+warning: floating-point arithmetic in contract code; prefer fixed-point integer arithmetic to avoid expensive wasm32 float emulation and ensure deterministic behavior
+  --> $DIR/float_arithmetic_in_contract.rs:36:5
+   |
+LL |     a * b //~ WARNING floating-point arithmetic in contract code
+   |     ^^^^^
+
+warning: floating-point arithmetic in contract code; prefer fixed-point integer arithmetic to avoid expensive wasm32 float emulation and ensure deterministic behavior
+  --> $DIR/float_arithmetic_in_contract.rs:41:5
+   |
+LL |     x += y; //~ WARNING floating-point arithmetic in contract code
+   |     ^^^^^^^
+
+warning: floating-point arithmetic in contract code; prefer fixed-point integer arithmetic to avoid expensive wasm32 float emulation and ensure deterministic behavior
+  --> $DIR/float_arithmetic_in_contract.rs:45:5
+   |
+LL |     x -= y; //~ WARNING floating-point arithmetic in contract code
+   |     ^^^^^^^
+
+warning: floating-point arithmetic in contract code; prefer fixed-point integer arithmetic to avoid expensive wasm32 float emulation and ensure deterministic behavior
+  --> $DIR/float_arithmetic_in_contract.rs:49:5
+   |
+LL |     x *= y; //~ WARNING floating-point arithmetic in contract code
+   |     ^^^^^^^
+
+warning: floating-point arithmetic in contract code; prefer fixed-point integer arithmetic to avoid expensive wasm32 float emulation and ensure deterministic behavior
+  --> $DIR/float_arithmetic_in_contract.rs:53:5
+   |
+LL |     x /= y; //~ WARNING floating-point arithmetic in contract code
+   |     ^^^^^^^
+
+warning: floating-point arithmetic in contract code; prefer fixed-point integer arithmetic to avoid expensive wasm32 float emulation and ensure deterministic behavior
+  --> $DIR/float_arithmetic_in_contract.rs:57:5
+   |
+LL |     x %= y; //~ WARNING floating-point arithmetic in contract code
+   |     ^^^^^^^
+
+warning: floating-point arithmetic in contract code; prefer fixed-point integer arithmetic to avoid expensive wasm32 float emulation and ensure deterministic behavior
+  --> $DIR/float_arithmetic_in_contract.rs:62:5
+   |
+LL |     base.powf(exp) //~ WARNING floating-point arithmetic in contract code
+   |     ^^^^^^^^^^^^^^
+
+warning: floating-point arithmetic in contract code; prefer fixed-point integer arithmetic to avoid expensive wasm32 float emulation and ensure deterministic behavior
+  --> $DIR/float_arithmetic_in_contract.rs:66:5
+   |
+LL |     x.sqrt() //~ WARNING floating-point arithmetic in contract code
+   |     ^^^^^^^^
+
+warning: floating-point arithmetic in contract code; prefer fixed-point integer arithmetic to avoid expensive wasm32 float emulation and ensure deterministic behavior
+  --> $DIR/float_arithmetic_in_contract.rs:70:5
+   |
+LL |     x.abs() //~ WARNING floating-point arithmetic in contract code
+   |     ^^^^^^^
+
+warning: floating-point arithmetic in contract code; prefer fixed-point integer arithmetic to avoid expensive wasm32 float emulation and ensure deterministic behavior
+  --> $DIR/float_arithmetic_in_contract.rs:74:5
+   |
+LL |     x.floor() //~ WARNING floating-point arithmetic in contract code
+   |     ^^^^^^^^^
+
+warning: floating-point arithmetic in contract code; prefer fixed-point integer arithmetic to avoid expensive wasm32 float emulation and ensure deterministic behavior
+  --> $DIR/float_arithmetic_in_contract.rs:78:5
+   |
+LL |     x.ceil() //~ WARNING floating-point arithmetic in contract code
+   |     ^^^^^^^^
+
+warning: floating-point arithmetic in contract code; prefer fixed-point integer arithmetic to avoid expensive wasm32 float emulation and ensure deterministic behavior
+  --> $DIR/float_arithmetic_in_contract.rs:82:5
+   |
+LL |     x.round() //~ WARNING floating-point arithmetic in contract code
+   |     ^^^^^^^^^
+
+warning: floating-point arithmetic in contract code; prefer fixed-point integer arithmetic to avoid expensive wasm32 float emulation and ensure deterministic behavior
+  --> $DIR/float_arithmetic_in_contract.rs:86:5
+   |
+LL |     a.mul_add(b, c) //~ WARNING floating-point arithmetic in contract code
+   |     ^^^^^^^^^^^^^^^
+
+warning: floating-point arithmetic in contract code; prefer fixed-point integer arithmetic to avoid expensive wasm32 float emulation and ensure deterministic behavior
+  --> $DIR/float_arithmetic_in_contract.rs:90:5
+   |
+LL |     x.hypot(y) //~ WARNING floating-point arithmetic in contract code
+   |     ^^^^^^^^^^
+
+warning: floating-point arithmetic in contract code; prefer fixed-point integer arithmetic to avoid expensive wasm32 float emulation and ensure deterministic behavior
+  --> $DIR/float_arithmetic_in_contract.rs:94:5
+   |
+LL |     x.sqrt() //~ WARNING floating-point arithmetic in contract code
+   |     ^^^^^^^^
+
+warning: floating-point arithmetic in contract code; prefer fixed-point integer arithmetic to avoid expensive wasm32 float emulation and ensure deterministic behavior
+  --> $DIR/float_arithmetic_in_contract.rs:98:5
+   |
+LL |     base.powi(exp) //~ WARNING floating-point arithmetic in contract code
+   |     ^^^^^^^^^^^^^^
+
+warning: floating-point arithmetic in contract code; prefer fixed-point integer arithmetic to avoid expensive wasm32 float emulation and ensure deterministic behavior
+  --> $DIR/float_arithmetic_in_contract.rs:102:5
+   |
+LL |     x.cbrt() //~ WARNING floating-point arithmetic in contract code
+   |     ^^^^^^^^
+
+warning: 22 warnings emitted
+

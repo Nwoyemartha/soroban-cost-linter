@@ -190,6 +190,12 @@ rustc_lint::declare_lint! {
     "uses 128-bit arithmetic where 64 bits would suffice, which is extremely expensive on wasm32"
 }
 
+rustc_lint::declare_lint! {
+    pub FLOAT_ARITHMETIC_IN_CONTRACT,
+    Warn,
+    "performs floating-point arithmetic inside contract code; prefer fixed-point integer arithmetic"
+}
+
 pub struct SorobanCostLints;
 
 #[derive(Debug, Clone, Copy)]
@@ -389,6 +395,12 @@ pub const LINT_METADATA: &[LintMeta] = &[
         description: "Uses 128-bit arithmetic where 64 bits would suffice",
         rationale: "wasm32 is a 32-bit target. 128-bit arithmetic is heavily emulated and extremely expensive; values provably within 64 bits should use u64/i64.",
     },
+    LintMeta {
+        name: "float_arithmetic_in_contract",
+        category: LintCategory::Compute,
+        description: "Performs floating-point arithmetic inside contract code",
+        rationale: "Soroban contracts target wasm32, where floating-point operations are expensive and fixed-point integer arithmetic provides a more predictable deterministic representation.",
+    },
 ];
 
 impl LintPass for SorobanCostLints {
@@ -400,6 +412,7 @@ impl LintPass for SorobanCostLints {
 impl<'tcx> LateLintPass<'tcx> for SorobanCostLints {
     fn check_expr(&mut self, cx: &LateContext<'tcx>, expr: &'tcx Expr<'tcx>) {
         check_u128_arithmetic(cx, expr);
+        check_float_arithmetic(cx, expr);
     }
 }
 
@@ -435,6 +448,57 @@ fn check_u128_arithmetic<'tcx>(cx: &LateContext<'tcx>, expr: &'tcx Expr<'tcx>) {
                 }
             }
         }
+    }
+}
+
+fn is_float(ty: Ty<'_>) -> bool {
+    matches!(ty.kind(), ty::Float(ty::FloatTy::F32) | ty::Float(ty::FloatTy::F64))
+}
+
+fn check_float_arithmetic<'tcx>(cx: &LateContext<'tcx>, expr: &'tcx Expr<'tcx>) {
+    let ty = cx.typeck_results().expr_ty(expr);
+    if !is_float(ty) {
+        return;
+    }
+    let is_fp_arith = match &expr.kind {
+        ExprKind::Binary(op, _, _) => matches!(
+            op.node,
+            BinOpKind::Add | BinOpKind::Sub | BinOpKind::Mul | BinOpKind::Div | BinOpKind::Rem
+        ),
+        ExprKind::AssignOp(op, _, _) => matches!(
+            op.node,
+            BinOpKind::Add | BinOpKind::Sub | BinOpKind::Mul | BinOpKind::Div | BinOpKind::Rem
+        ),
+        ExprKind::MethodCall(path_segment, receiver, _args, _) => {
+            let receiver_ty = cx.typeck_results().expr_ty(receiver);
+            if is_float(receiver_ty) {
+                matches!(
+                    path_segment.ident.as_str(),
+                    "powf"
+                        | "powi"
+                        | "sqrt"
+                        | "cbrt"
+                        | "hypot"
+                        | "abs"
+                        | "floor"
+                        | "ceil"
+                        | "round"
+                        | "min"
+                        | "max"
+                        | "mul_add"
+                )
+            } else {
+                false
+            }
+        }
+        _ => false,
+    };
+    if is_fp_arith {
+        cx.span_lint(FLOAT_ARITHMETIC_IN_CONTRACT, expr.span, |diag| {
+            diag.primary_message(
+                "floating-point arithmetic in contract code; prefer fixed-point integer arithmetic to avoid expensive wasm32 float emulation and ensure deterministic behavior"
+            );
+        });
     }
 }
 
@@ -541,6 +605,7 @@ pub fn register_lints(sess: &rustc_session::Session, lint_store: &mut rustc_lint
         VEC_WHERE_SLICE_COULD_BE_USED,
         SOROBAN_INEFFICIENT_BYTES_CONCAT,
         U128_WHERE_U64_SUFFICES,
+        FLOAT_ARITHMETIC_IN_CONTRACT,
     ]);
     lint_store.register_group(
         "soroban_cost_lints",
@@ -573,6 +638,10 @@ pub fn register_lints(sess: &rustc_session::Session, lint_store: &mut rustc_lint
             SYMBOL_NEW_FOR_SHORT_LITERAL,
             UNBOUNDED_RECURSION,
             UNWRAP_ON_STORAGE_GET,
+            VEC_WHERE_SLICE_COULD_BE_USED,
+            SOROBAN_INEFFICIENT_BYTES_CONCAT,
+            U128_WHERE_U64_SUFFICES,
+            FLOAT_ARITHMETIC_IN_CONTRACT,
         ],
     );
 }
